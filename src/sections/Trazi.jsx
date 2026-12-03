@@ -38,7 +38,7 @@ export default function Trazi({ t, label }) {
         <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
           {t.surfaces.map(([name, body]) => (
             <li key={name} className="panel p-5">
-              <p className="font-display font-medium">{name}</p>
+              <p className="font-display font-semibold">{name}</p>
               <p className="mt-2 text-sm text-muted">{body}</p>
             </li>
           ))}
@@ -47,7 +47,7 @@ export default function Trazi({ t, label }) {
         <div className="panel mx-auto flex w-fit items-center gap-4 px-6 py-4">
           <img src={asset("trazi/face/neutral.svg")} alt="" width="48" height="48" loading="lazy" />
           <div>
-            <p className="font-display font-medium text-cyan">{t.core}</p>
+            <p className="font-display font-semibold text-cyan">{t.core}</p>
             <p className="text-sm text-muted">{t.coreSub}</p>
           </div>
         </div>
@@ -56,7 +56,7 @@ export default function Trazi({ t, label }) {
         <div className="grid gap-x-12 gap-y-8 sm:grid-cols-2">
           {t.decisions.map(([title, body]) => (
             <div key={title} className="border-l-2 border-violet pl-5">
-              <p className="font-display text-lg font-medium">{title}</p>
+              <p className="font-display text-lg font-semibold">{title}</p>
               <p className="mt-1 text-muted">{body}</p>
             </div>
           ))}
