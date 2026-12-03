@@ -2,7 +2,7 @@ import { useEffect, useRef } from "react";
 
 const CELL = 64;
 const TRAIL = 150;
-const SPEED = 80; // px por segundo
+const SPEED = 28; // px por segundo
 const LIGHT = 220; // radio de luz del cursor
 const COLORS = ["0, 240, 255", "168, 85, 247", "16, 185, 129"];
 const DIRS = [[1, 0], [0, 1], [-1, 0], [0, -1]];
@@ -22,7 +22,7 @@ export default function SignalGrid() {
 
     function spawn() {
       const start = [Math.round((Math.random() * w) / CELL) * CELL, Math.round((Math.random() * h) / CELL) * CELL];
-      return { points: [start], dir: pick(DIRS), left: CELL, color: pick(COLORS), life: 6 + Math.random() * 8, age: 0 };
+      return { points: [start], dir: pick(DIRS), left: CELL, color: pick(COLORS), life: 14 + Math.random() * 12, age: 0 };
     }
 
     function advance(s, dt) {
