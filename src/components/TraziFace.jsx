@@ -78,24 +78,7 @@ export default function TraziFace({ className = "" }) {
       onPointerLeave={() => setHover(false)}
       onClick={() => setReaction(true)}
     >
-      <defs>
-        <radialGradient id="tf-skin" cx="50%" cy="30%" r="75%">
-          <stop offset="0" stopColor="#2a1766" />
-          <stop offset="1" stopColor="#0a0e1a" />
-        </radialGradient>
-        <linearGradient id="tf-ring" gradientUnits="userSpaceOnUse" x1="10" y1="10" x2="118" y2="118">
-          <stop offset="0" stopColor="#00f0ff" />
-          <stop offset="0.5" stopColor="#00a3ff" />
-          <stop offset="1" stopColor="#a855f7" />
-        </linearGradient>
-        <linearGradient id="tf-ink" gradientUnits="userSpaceOnUse" x1="30" y1="44" x2="98" y2="98">
-          <stop offset="0" stopColor="#8bf8ff" />
-          <stop offset="0.5" stopColor="#7cc7ff" />
-          <stop offset="1" stopColor="#d3a6ff" />
-        </linearGradient>
-      </defs>
-      <circle cx="64" cy="64" r="53.8" fill="url(#tf-skin)" />
-      <circle className="tf-ring" cx="64" cy="64" r="53.8" />
+      <circle cx="64" cy="64" r="53.8" fill="#0a0e1a" stroke="#00f0ff" strokeWidth="3.2" />
       <g ref={gazeRef} className="tf-gaze">
         <g className="tf-blink">
           <Eye x={41} side="left" />
