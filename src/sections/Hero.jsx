@@ -7,8 +7,8 @@ export default function Hero({ t }) {
       <div className="wrap pt-16 pb-14 md:pt-24">
         <div className="grid items-center gap-10 md:grid-cols-[1.6fr_1fr]">
           <div>
-            <h1 className="font-display text-4xl leading-[1.08] font-bold sm:text-5xl lg:text-6xl">
-              {t.hero.title} <span className="text-cyan">{t.hero.accent}</span>
+            <h1 className="power text-3xl leading-[1.15] sm:text-4xl lg:text-5xl">
+              {t.hero.title} <span className="power-fade">{t.hero.accent}</span>
             </h1>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">{t.hero.body}</p>
             <div className="mt-8 flex flex-wrap gap-3">
