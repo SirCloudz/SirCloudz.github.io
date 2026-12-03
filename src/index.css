@@ -3,7 +3,7 @@
 /* Paleta tomada del tema de Trazi (trazi/app/ui/style.css) */
 @theme {
   --font-display: "Space Grotesk", sans-serif;
-  --font-power: "Unbounded", "Space Grotesk", sans-serif;
+  --font-power: "Anton", "Space Grotesk", sans-serif;
   --font-body: "Inter", sans-serif;
   --font-mono: "JetBrains Mono", monospace;
   --color-bg: #0a0e1a;
@@ -40,8 +40,9 @@
   .photo { width: 100%; height: 100%; object-fit: cover; border-radius: 0.75rem; border: 1px solid var(--color-hair); }
   .list { list-style: disc; padding-left: 1.25rem; color: var(--color-muted); line-height: 1.7; max-width: 46rem; }
   .list li::marker { color: var(--color-cyan); }
-  .power { font-family: var(--font-power); font-weight: 800; letter-spacing: -0.03em; text-wrap: balance; }
-  .power-fade { background: linear-gradient(100deg, #00f0ff, #4db8ff 45%, #c084fc); background-clip: text; -webkit-background-clip: text; color: transparent; }
+  .power { font-family: var(--font-power); font-weight: 400; text-transform: uppercase; letter-spacing: 0.025em; line-height: 1.12; text-wrap: balance; }
+  /* Bloque cian solo alrededor de las mayúsculas, para no tapar la línea de arriba */
+  .mark { padding-inline: 0.1em; color: var(--color-bg); background: linear-gradient(transparent 14%, var(--color-cyan) 14% 86%, transparent 86%); box-decoration-break: clone; -webkit-box-decoration-break: clone; }
   .btn { display: inline-flex; align-items: center; min-height: 2.75rem; padding-inline: 1.25rem; border: 1px solid var(--color-hair-strong); border-radius: 0.5rem; font-weight: 600; transition: border-color 0.15s, color 0.15s; }
   .btn:hover { border-color: var(--color-cyan); color: var(--color-cyan); }
   .btn-primary { background: var(--color-cyan); border-color: var(--color-cyan); color: var(--color-bg); }
@@ -55,12 +56,11 @@
 
 /* Cara animada de Trazi: data-mood elige la expresión */
 @layer components {
-  .trazi-face { cursor: pointer; fill: url(#tf-ink); filter: drop-shadow(0 0 28px rgba(91, 33, 182, 0.55)); -webkit-tap-highlight-color: transparent; }
-  .tf-ring { fill: none; stroke: url(#tf-ring); stroke-width: 3.2; transform-origin: 64px 64px; animation: spin 14s linear infinite; }
+  .trazi-face { cursor: pointer; fill: var(--color-cyan); filter: drop-shadow(0 0 4px rgba(0, 240, 255, 0.6)) drop-shadow(0 0 20px rgba(0, 240, 255, 0.35)); -webkit-tap-highlight-color: transparent; }
   .tf-gaze { transition: transform 0.35s ease-out; }
   .tf-blink { transform-origin: 64px 58px; animation: blink 5.3s infinite; }
   .tf-eye, .tf-open, .tf-closed, .tf-dot, .tf-smile { transition: transform 0.3s ease, opacity 0.2s ease; }
-  .tf-closed, .tf-smile { fill: none; stroke: url(#tf-ink); stroke-width: 5; stroke-linecap: round; opacity: 0; }
+  .tf-closed, .tf-smile { fill: none; stroke: var(--color-cyan); stroke-width: 5; stroke-linecap: round; opacity: 0; }
   .tf-open, .tf-closed, .tf-dot, .tf-smile { transform-box: fill-box; transform-origin: center; }
   .tf-smile { transform: scale(0.3); }
 
@@ -74,15 +74,14 @@
   .trazi-face[data-mood="surprised"] .tf-dot { transform: scale(1.8); }
 }
 
-@keyframes spin { to { transform: rotate(360deg); } }
 @keyframes blink { 0%, 94%, 100% { transform: none; } 97% { transform: scaleY(0.08); } }
 
 @keyframes float { 50% { transform: translateY(-10px); } }
 
-@media (forced-colors: active) { .power-fade { color: CanvasText; } }
+@media (forced-colors: active) { .mark { background: none; color: CanvasText; } }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .face, .tf-blink, .tf-ring { animation: none; }
+  .face, .tf-blink { animation: none; }
   .tf-gaze, .tf-eye, .tf-open, .tf-closed, .tf-dot, .tf-smile { transition: none; }
 }

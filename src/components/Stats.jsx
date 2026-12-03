@@ -4,7 +4,7 @@ export default function Stats({ items }) {
       {items.map(([value, label]) => (
         <div key={label} className="flex flex-col-reverse justify-end">
           <dt className="mt-1 text-sm text-muted">{label}</dt>
-          <dd className="power power-fade w-fit text-3xl lg:text-5xl">{value}</dd>
+          <dd className="power text-5xl lg:text-6xl">{value}</dd>
         </div>
       ))}
     </dl>
