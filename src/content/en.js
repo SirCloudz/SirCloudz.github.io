@@ -39,7 +39,7 @@ export default {
   conference: {
     eyebrow: "Lead organizer · October 30–31, 2026", title: "CSH CON 2026",
     lead: "UTEC's first student cybersecurity conference: talks, villages, an international workshop and a hybrid CTF.",
-    stats: [["230+", "attendees"], ["6", "sponsors"], ["6", "villages"], ["27+ h", "of content"]],
+    stats: [["230+", "attendees"], ["6", "sponsors"], ["6", "villages"], ["+27 h", "of content"]],
     points: ["Led the conference as president of Cyber Security Hub.", "Negotiated with sponsors and managed suppliers.", "Directed all three sub-teams and brought in an international coach for the CTF and workshop."],
     alts: ["Attendees of CSH CON 2026 in the UTEC auditorium", "The organizing team on stage", "Participants in the international workshop"],
   },
