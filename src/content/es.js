@@ -42,9 +42,9 @@ export default {
     items: [
       { role: "Apoyo en visualización de datos, proyecto y evento", org: "HEMISPHERES · UTEC", date: "2026 — Presente", link: "hemispheres",
         points: ["Apoyo en la visualización de datos, la gestión del evento y las mesas temáticas.", "HEMISPHERES es una red de la Unión Europea de tres años, del programa Erasmus+ Jean Monnet. Conecta Europa con América Latina y el Caribe en políticas digitales."] },
-      { role: "Presidente y Coordinador General", org: "Cyber Security Hub (CSH), UTEC", date: "Oct 2025 — Presente", link: "csh",
+      { role: "Presidente", org: "Cyber Security Hub (CSH), UTEC", date: "Oct 2025 — Presente", link: "csh",
         points: ["Lidero un equipo de 20 personas y una comunidad de más de 450 miembros.", "Hice crecer la comunidad de 0 a más de 150 miembros en sus primeros tres meses."] },
-      { role: "Asistente de Enseñanza y Laboratorio", org: "UTEC", date: "2026",
+      { role: "Asistente de Enseñanza y Laboratorio", org: "UTEC", date: "Mar 2026 — Jul 2026",
         points: ["Creé dashboards en Power BI sobre la adopción de IA en empresas del Perú para AI Insights (UTEC × PwC Perú) y los presenté a los interesados.", "Apoyé el desarrollo de OPECIA, la competencia escolar que clasifica a ICOA 2026 en Australia."] },
       { role: "Cofundador", org: "Larita BOT", date: "Jul 2026 — Presente", points: ["Bot de Discord para música, texto a voz y utilidades de comunidad. En desarrollo activo."] },
       { role: "Fundador", org: "Dot Company · Retail", date: "2022 — 2023", points: ["Gestión de inventario, proveedores, marketing y ventas."] },

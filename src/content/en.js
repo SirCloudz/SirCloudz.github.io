@@ -42,9 +42,9 @@ export default {
     items: [
       { role: "Data Visualization, Project & Event Support", org: "HEMISPHERES · UTEC", date: "2026 — Present", link: "hemispheres",
         points: ["Supporting data visualization, event management and thematic tables.", "HEMISPHERES is a three-year EU network under the Erasmus+ Jean Monnet programme, connecting Europe with Latin America and the Caribbean on digital policy."] },
-      { role: "President & General Coordinator", org: "Cyber Security Hub (CSH), UTEC", date: "Oct 2025 — Present", link: "csh",
+      { role: "President", org: "Cyber Security Hub (CSH), UTEC", date: "Oct 2025 — Present", link: "csh",
         points: ["Lead a team of 20 and a community of 450+ members.", "Grew the community from 0 to 150+ in its first three months."] },
-      { role: "Teaching & Lab Assistant", org: "UTEC", date: "2026",
+      { role: "Teaching & Lab Assistant", org: "UTEC", date: "Mar 2026 — Jul 2026",
         points: ["Built Power BI dashboards on corporate AI adoption in Peru for AI Insights (UTEC × PwC Peru) and presented them to stakeholders.", "Helped develop OPECIA, the school competition that selects students for ICOA 2026 in Australia."] },
       { role: "Co-founder", org: "Larita BOT", date: "Jul 2026 — Present", points: ["A Discord bot for music, text-to-speech and community utilities. In active development."] },
       { role: "Founder", org: "Dot Company · Retail", date: "2022 — 2023", points: ["Ran inventory, sourcing, marketing and sales."] },
