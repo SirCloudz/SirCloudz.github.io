@@ -1,5 +1,5 @@
 import Stats from "../components/Stats";
-import { asset } from "../lib/asset";
+import TraziFace from "../components/TraziFace";
 
 export default function Hero({ t }) {
   return (
@@ -16,7 +16,7 @@ export default function Hero({ t }) {
               <a href="#contact" className="btn">{t.hero.secondary}</a>
             </div>
           </div>
-          <img src={asset("trazi/face/neutral.svg")} alt="" width="320" height="320" className="face mx-auto w-40 md:w-full md:max-w-80" />
+          <TraziFace className="face mx-auto w-40 md:w-full md:max-w-80" />
         </div>
         <div className="mt-16 border-t border-hair pt-10"><Stats items={t.stats} /></div>
       </div>
