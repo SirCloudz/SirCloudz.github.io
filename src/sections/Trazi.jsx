@@ -52,6 +52,16 @@ export default function Trazi({ t, label }) {
           </div>
         </div>
 
+        <h3 className="sub mt-20">{t.integrationsTitle}</h3>
+        <ul className="grid gap-3 md:grid-cols-3">
+          {t.integrations.map(([name, body]) => (
+            <li key={name} className="panel p-6">
+              <p className="font-display text-lg font-semibold text-cyan">{name}</p>
+              <p className="mt-2 text-muted">{body}</p>
+            </li>
+          ))}
+        </ul>
+
         <h3 className="sub mt-20">{t.decisionsTitle}</h3>
         <div className="grid gap-x-12 gap-y-8 sm:grid-cols-2">
           {t.decisions.map(([title, body]) => (

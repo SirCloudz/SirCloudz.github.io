@@ -20,6 +20,12 @@ export default {
     surfacesTitle: "One assistant, five surfaces",
     surfaces: [["Desktop app", "Summary, chat, agenda, jobs and network"], ["Telegram", "Chat, commands and alerts on the phone"], ["Voice", "Wake word, with local speech recognition and speech"], ["Plasma widget", "A face that shows the assistant's state"], ["ESP32 panel", "Time, events and network alerts on the desk"]],
     core: "Trazi core", coreSub: "One local API · one database",
+    integrationsTitle: "Connected to what people already use",
+    integrations: [
+      ["Telegram", "Chat with Trazi, set reminders and get alerts from your phone, with commands such as /today and /remind."],
+      ["Google Apps Script", "A small web app in your own Google account links Google Calendar. No Google Cloud project needed."],
+      ["iPhone", "Reminders are copied to an iCloud calendar with an alarm, so the iPhone alerts you even when the laptop is off."],
+    ],
     decisionsTitle: "Product decisions",
     decisions: [
       ["People confirm", "Any action with external effects waits for your approval."],

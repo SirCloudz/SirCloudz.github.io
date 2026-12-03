@@ -20,6 +20,12 @@ export default {
     surfacesTitle: "Un asistente, cinco formas de usarlo",
     surfaces: [["App de escritorio", "Resumen, chat, agenda, empleos y red"], ["Telegram", "Chat, comandos y alertas en el celular"], ["Voz", "Palabra de activación, con reconocimiento y habla locales"], ["Widget de Plasma", "Una cara que muestra el estado del asistente"], ["Panel ESP32", "Hora, eventos y alertas de red en el escritorio"]],
     core: "Núcleo de Trazi", coreSub: "Una API local · una base de datos",
+    integrationsTitle: "Conectado a lo que la gente ya usa",
+    integrations: [
+      ["Telegram", "Conversa con Trazi, crea recordatorios y recibe alertas en el celular, con comandos como /today y /remind."],
+      ["Google Apps Script", "Una pequeña app web en tu propia cuenta de Google conecta Google Calendar. No hace falta un proyecto de Google Cloud."],
+      ["iPhone", "Los recordatorios se copian a un calendario de iCloud con alarma. El iPhone te avisa aunque la laptop esté apagada."],
+    ],
     decisionsTitle: "Decisiones de producto",
     decisions: [
       ["La persona confirma", "Toda acción con efectos externos espera tu aprobación."],
