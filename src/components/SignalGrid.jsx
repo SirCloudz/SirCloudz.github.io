@@ -4,7 +4,7 @@ const CELL = 64;
 const TRAIL = 150;
 const SPEED = 28; // px por segundo
 const LIGHT = 220; // radio de luz del cursor
-const COLORS = ["0, 240, 255", "168, 85, 247", "16, 185, 129"];
+const COLORS = ["255, 255, 255", "230, 231, 234", "180, 182, 189"];
 const DIRS = [[1, 0], [0, 1], [-1, 0], [0, -1]];
 
 const pick = (list) => list[Math.floor(Math.random() * list.length)];
@@ -49,7 +49,7 @@ export default function SignalGrid() {
     function draw() {
       ctx.clearRect(0, 0, w, h);
       ctx.lineWidth = 1;
-      ctx.strokeStyle = "rgba(168, 85, 247, 0.08)";
+      ctx.strokeStyle = "rgba(255, 255, 255, 0.04)";
       ctx.beginPath();
       for (let x = 0; x <= w; x += CELL) { ctx.moveTo(x, 0); ctx.lineTo(x, h); }
       for (let y = 0; y <= h; y += CELL) { ctx.moveTo(0, y); ctx.lineTo(w, y); }
@@ -59,14 +59,14 @@ export default function SignalGrid() {
         for (let y = 0; y <= h; y += CELL) {
           const near = Math.max(0, 1 - Math.hypot(x - mouse.x, y - mouse.y) / LIGHT);
           const size = 2 + near * 3;
-          ctx.fillStyle = near ? `rgba(0, 240, 255, ${0.15 + near * 0.6})` : "rgba(168, 85, 247, 0.18)";
+          ctx.fillStyle = near ? `rgba(255, 255, 255, ${0.12 + near * 0.6})` : "rgba(255, 255, 255, 0.08)";
           ctx.fillRect(x - size / 2, y - size / 2, size, size);
         }
       }
 
       ctx.lineWidth = 1.5;
       for (const s of signals) {
-        const fade = Math.max(0, Math.min(1, s.age, s.life - s.age)) * 0.6;
+        const fade = Math.max(0, Math.min(1, s.age, s.life - s.age)) * 0.35;
         const n = s.points.length;
         for (let i = 1; i < n; i++) {
           ctx.strokeStyle = `rgba(${s.color}, ${fade * (1 - i / n)})`;

@@ -11,9 +11,9 @@ export default function Experience({ t, visit }) {
             <p className="text-sm text-muted">{item.date}</p>
             <div>
               <h3 className="font-display text-xl font-semibold">{item.role}</h3>
-              <p className="mt-1 mb-3 text-violet">{item.org}</p>
+              <p className="mt-1 mb-3 text-text-2">{item.org}</p>
               <ul className="list">{item.points.map((p) => <li key={p}>{p}</li>)}</ul>
-              {item.link && <a href={links[item.link]} target="_blank" rel="noreferrer" aria-label={`${visit}: ${item.org}`} className="mt-3 inline-block py-1 text-cyan underline underline-offset-4">{visit}</a>}
+              {item.link && <a href={links[item.link]} target="_blank" rel="noreferrer" aria-label={`${visit}: ${item.org}`} className="mt-3 inline-block py-1 text-text underline underline-offset-4">{visit}</a>}
             </div>
           </article>
         ))}

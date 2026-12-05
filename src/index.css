@@ -1,66 +1,74 @@
 @import "tailwindcss";
 
-/* Paleta tomada del tema de Trazi (trazi/app/ui/style.css) */
+/* Paleta tomada del tema de Trazi (trazi/app/ui/style.css):
+   gris oscuro, acento blanco; color solo para avisos y errores. */
 @theme {
-  --font-display: "Space Grotesk", sans-serif;
-  --font-power: "Anton", "Space Grotesk", sans-serif;
+  --font-display: "Inter", sans-serif;
+  --font-power: "Anton", "Inter", sans-serif;
   --font-body: "Inter", sans-serif;
   --font-mono: "JetBrains Mono", monospace;
-  --color-bg: #0a0e1a;
-  --color-bg-2: #120b2e;
-  --color-hair: rgba(168, 85, 247, 0.25);
-  --color-hair-strong: rgba(168, 85, 247, 0.45);
-  --color-cyan: #00f0ff;
-  --color-violet: #c084fc;
-  --color-emerald: #34d399;
-  --color-text: #f8fafc;
-  --color-muted: #c3cede;
+  --color-bg: #1c1d20;
+  --color-panel: #26272b;
+  --color-panel-strong: #2d2e33;
+  --color-control: #383a40;
+  --color-hair: #3b3d43;
+  --color-hair-strong: #484a52;
+  --color-accent: #ffffff;
+  --color-warn: #f5b13d;
+  --color-danger: #ff857a;
+  --color-text: #ffffff;
+  --color-text-2: #e6e7ea;
+  --color-muted: #b4b6bd;
 }
 
 @layer base {
   html { scroll-behavior: smooth; scroll-padding-top: 4rem; }
-  body { background: var(--color-bg); color: var(--color-text); font-family: var(--font-body); font-weight: 500; -webkit-font-smoothing: antialiased; }
+  body { background: var(--color-bg); color: var(--color-text-2); font-family: var(--font-body); font-weight: 500; -webkit-font-smoothing: antialiased; }
   button { cursor: pointer; }
-  :focus-visible { outline: 2px solid var(--color-cyan); outline-offset: 3px; }
-  ::selection { background: var(--color-cyan); color: var(--color-bg); }
+  :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+  ::selection { background: var(--color-accent); color: var(--color-bg); }
 }
 
 @layer components {
   .wrap { max-width: 72rem; margin-inline: auto; padding-inline: 1.5rem; }
   .section { padding-block: 6rem; border-top: 1px solid var(--color-hair); }
-  /* Resplandores de los colores de Trazi detrás de la retícula */
+  /* Luz blanca muy suave detrás de la retícula, sin color */
   .backdrop {
     position: fixed; inset: 0; z-index: -1; pointer-events: none;
-    background:
-      radial-gradient(ellipse 55% 60% at 88% 12%, rgba(91, 33, 182, 0.38), transparent 70%),
-      radial-gradient(ellipse 50% 50% at 5% 90%, rgba(0, 163, 255, 0.16), transparent 70%);
+    background: radial-gradient(ellipse 55% 60% at 88% 12%, rgba(255, 255, 255, 0.05), transparent 70%);
   }
-  .panel { border: 1px solid var(--color-hair); border-radius: 0.75rem; background: rgba(18, 11, 46, 0.85); }
-  .sub { font-family: var(--font-display); font-size: 1.375rem; font-weight: 700; margin-bottom: 1rem; }
-  .photo { width: 100%; height: 100%; object-fit: cover; border-radius: 0.75rem; border: 1px solid var(--color-hair); }
+  /* Paneles de Trazi: sin borde, 20px de radio */
+  .panel { border-radius: 20px; background: var(--color-panel); }
+  .sub { font-family: var(--font-display); font-size: 1.375rem; font-weight: 600; letter-spacing: -0.01em; color: var(--color-text); margin-bottom: 1rem; }
+  .eyebrow { font-size: 0.875rem; font-weight: 500; color: var(--color-muted); }
+  .photo { width: 100%; height: 100%; object-fit: cover; border-radius: 20px; }
   .list { list-style: disc; padding-left: 1.25rem; color: var(--color-muted); line-height: 1.7; max-width: 46rem; }
-  .list li::marker { color: var(--color-cyan); }
-  .power { font-family: var(--font-power); font-weight: 400; text-transform: uppercase; letter-spacing: 0.025em; line-height: 1.12; text-wrap: balance; }
+  .list li::marker { color: var(--color-accent); }
+  .power { color: var(--color-text); font-family: var(--font-power); font-weight: 400; text-transform: uppercase; letter-spacing: 0.025em; line-height: 1.12; text-wrap: balance; }
   /* Bloque cian solo alrededor de las mayúsculas, para no tapar la línea de arriba */
-  .mark { padding-inline: 0.1em; color: var(--color-bg); background: linear-gradient(transparent 14%, var(--color-cyan) 14% 86%, transparent 86%); box-decoration-break: clone; -webkit-box-decoration-break: clone; }
-  .btn { display: inline-flex; align-items: center; min-height: 2.75rem; padding-inline: 1.25rem; border: 1px solid var(--color-hair-strong); border-radius: 0.5rem; font-weight: 600; transition: border-color 0.15s, color 0.15s; }
-  .btn:hover { border-color: var(--color-cyan); color: var(--color-cyan); }
-  .btn-primary { background: var(--color-cyan); border-color: var(--color-cyan); color: var(--color-bg); }
-  .btn-primary:hover { background: #7df7ff; color: var(--color-bg); }
-  .chip-btn { min-height: 2.5rem; padding-inline: 0.875rem; border: 1px solid var(--color-hair); border-radius: 0.5rem; font-size: 0.875rem; color: var(--color-muted); }
-  .chip-btn:hover, .chip-btn[aria-pressed="true"] { border-color: var(--color-cyan); color: var(--color-cyan); }
-  .skip { position: fixed; left: 1rem; top: -4rem; z-index: 60; background: var(--color-cyan); color: var(--color-bg); padding: 0.75rem 1rem; border-radius: 0.5rem; }
+  .mark { padding-inline: 0.1em; color: var(--color-bg); background: linear-gradient(transparent 14%, var(--color-accent) 14% 86%, transparent 86%); box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+  /* Botones de Trazi: blanco el principal, gris "ghost" el resto */
+  .btn { display: inline-flex; align-items: center; min-height: 2.75rem; padding-inline: 1.25rem; border-radius: 12px; background: var(--color-control); color: var(--color-text); font-weight: 600; transition: background-color 0.18s, transform 0.18s cubic-bezier(0.3, 1.6, 0.5, 1); }
+  .btn:hover { background: #45474e; }
+  .btn:active { transform: scale(0.97); }
+  .btn-primary { background: var(--color-accent); color: var(--color-bg); }
+  .btn-primary:hover { background: #e3e4e8; }
+  /* Chips en píldora; el elegido va en blanco, como la fila activa de Trazi */
+  .chip-btn { min-height: 2.5rem; padding-inline: 1rem; border-radius: 999px; background: var(--color-control); font-size: 0.875rem; font-weight: 500; color: var(--color-text-2); transition: background-color 0.18s; }
+  .chip-btn:hover { background: #45474e; color: var(--color-text); }
+  .chip-btn[aria-pressed="true"] { background: var(--color-accent); color: var(--color-bg); }
+  .skip { position: fixed; left: 1rem; top: -4rem; z-index: 60; background: var(--color-accent); color: var(--color-bg); padding: 0.75rem 1rem; border-radius: 12px; }
   .skip:focus { top: 1rem; }
   .face { animation: float 5s ease-in-out infinite; }
 }
 
 /* Cara animada de Trazi: data-mood elige la expresión */
 @layer components {
-  .trazi-face { cursor: pointer; fill: var(--color-cyan); filter: drop-shadow(0 0 4px rgba(0, 240, 255, 0.6)) drop-shadow(0 0 20px rgba(0, 240, 255, 0.35)); -webkit-tap-highlight-color: transparent; }
+  .trazi-face { cursor: pointer; fill: var(--color-accent); -webkit-tap-highlight-color: transparent; }
   .tf-gaze { transition: transform 0.35s ease-out; }
-  .tf-blink { transform-origin: 64px 58px; animation: blink 5.3s infinite; }
+  .tf-blink { transform-origin: 64px 56px; animation: blink 5.3s infinite; }
   .tf-eye, .tf-open, .tf-closed, .tf-dot, .tf-smile { transition: transform 0.3s ease, opacity 0.2s ease; }
-  .tf-closed, .tf-smile { fill: none; stroke: var(--color-cyan); stroke-width: 5; stroke-linecap: round; opacity: 0; }
+  .tf-closed, .tf-smile { fill: none; stroke: var(--color-accent); stroke-width: 6; stroke-linecap: round; opacity: 0; }
   .tf-open, .tf-closed, .tf-dot, .tf-smile { transform-box: fill-box; transform-origin: center; }
   .tf-smile { transform: scale(0.3); }
 

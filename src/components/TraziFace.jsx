@@ -11,9 +11,9 @@ const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)"
 
 function Eye({ x, side }) {
   return (
-    <g className={`tf-eye tf-eye--${side}`} style={{ transformOrigin: `${x}px 58px` }}>
-      <rect className="tf-open" x={x - 9.8} y="46" width="19.6" height="24" rx="6.5" />
-      <path className="tf-closed" d={`M${x - 9} 60Q${x} 48 ${x + 9} 60`} />
+    <g className={`tf-eye tf-eye--${side}`} style={{ transformOrigin: `${x}px 56px` }}>
+      <rect className="tf-open" x={x - 12.2} y="41" width="24.4" height="30" rx="10" />
+      <path className="tf-closed" d={`M${x - 11} 60Q${x} 46 ${x + 11} 60`} />
     </g>
   );
 }
@@ -78,14 +78,14 @@ export default function TraziFace({ className = "" }) {
       onPointerLeave={() => setHover(false)}
       onClick={() => setReaction(true)}
     >
-      <circle cx="64" cy="64" r="53.8" fill="#0a0e1a" stroke="#00f0ff" strokeWidth="3.2" />
+      <rect x="3.84" y="20.68" width="120.32" height="86.64" rx="16" fill="#131417" stroke="#484a52" />
       <g ref={gazeRef} className="tf-gaze">
         <g className="tf-blink">
-          <Eye x={41} side="left" />
-          <Eye x={87} side="right" />
+          <Eye x={35.2} side="left" />
+          <Eye x={92.8} side="right" />
         </g>
-        <circle className="tf-dot" cx="64" cy="88" r="4.5" />
-        <path className="tf-smile" d="M50 84Q64 101 78 84" />
+        <circle className="tf-dot" cx="64" cy="94.4" r="5.5" />
+        <path className="tf-smile" d="M52 88Q64 102 76 88" />
       </g>
     </svg>
   );

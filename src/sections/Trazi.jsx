@@ -13,7 +13,7 @@ function Gallery({ t, label }) {
           <button key={id} type="button" className="chip-btn" aria-pressed={id === current} onClick={() => setCurrent(id)}>{t.shots[id]}</button>
         ))}
       </div>
-      <img src={asset(`trazi/${shot.id}.webp`)} alt={`Trazi — ${t.shots[shot.id]}`} width={shot.width} height={shot.height} className="w-full rounded-xl border border-hair-strong" />
+      <img src={asset(`trazi/${shot.id}.webp`)} alt={`Trazi — ${t.shots[shot.id]}`} width={shot.width} height={shot.height} className="w-full rounded-[20px]" />
       <p className="mt-3 text-sm text-muted">{t.shotsNote}</p>
     </div>
   );
@@ -47,7 +47,7 @@ export default function Trazi({ t, label }) {
         <div className="panel mx-auto flex w-fit items-center gap-4 px-6 py-4">
           <img src={asset("trazi/face/neutral.svg")} alt="" width="48" height="48" loading="lazy" />
           <div>
-            <p className="font-display font-semibold text-cyan">{t.core}</p>
+            <p className="font-display font-semibold text-text">{t.core}</p>
             <p className="text-sm text-muted">{t.coreSub}</p>
           </div>
         </div>
@@ -56,7 +56,7 @@ export default function Trazi({ t, label }) {
         <ul className="grid gap-3 md:grid-cols-3">
           {t.integrations.map(([name, body]) => (
             <li key={name} className="panel p-6">
-              <p className="font-display text-lg font-semibold text-cyan">{name}</p>
+              <p className="font-display text-lg font-semibold text-text">{name}</p>
               <p className="mt-2 text-muted">{body}</p>
             </li>
           ))}
@@ -65,7 +65,7 @@ export default function Trazi({ t, label }) {
         <h3 className="sub mt-20">{t.decisionsTitle}</h3>
         <div className="grid gap-x-12 gap-y-8 sm:grid-cols-2">
           {t.decisions.map(([title, body]) => (
-            <div key={title} className="border-l-2 border-violet pl-5">
+            <div key={title} className="border-l-2 border-hair-strong pl-5">
               <p className="font-display text-lg font-semibold">{title}</p>
               <p className="mt-1 text-muted">{body}</p>
             </div>
